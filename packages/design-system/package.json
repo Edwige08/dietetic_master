@@ -13,13 +13,13 @@
     "react-dom": "*"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "^10.6.8",
-    "@storybook/react-vite": "^10.6.3",
-    "@types/react": "^19.3.0",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@types/react": "^19.3.3",
     "next": "16.4.6",
     "react": "*",
     "react-dom": "*",
-    "storybook": "^10.6.7",
+    "storybook": "^10.6.9",
     "typescript": "^7.0.2"
   }
 }
