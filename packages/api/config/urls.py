@@ -17,7 +17,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.http import JsonResponse
-from django.urls import path
+from django.urls import include, path
 
 
 def sante(request):
@@ -27,4 +27,5 @@ def sante(request):
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/sante/", sante),
+    path('api/comptes/', include("comptes.urls")),
 ]
