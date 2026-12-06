@@ -30,3 +30,17 @@ def test_utilisateur_connecte_recoit_ses_info():
     assert reponse.json()["role"] == "enseignant"
 
 
+def test_route_csrf_pose_le_cookie_sans_connexion():
+    reponse = APIClient().get("/api/comptes/csrf/")
+
+    assert reponse.status_code == 204
+    assert "csrftoken" in reponse.cookies
+
+
+def test_cookie_csrf_lisible_par_front():
+    # Le front lit le cookie en JavaScript pour remplir l'en-tête X-CSRFToken :
+    # il ne doit pas être HtttpOnly (contrairement au cookie de session)
+    reponse = APIClient().get("/api/comptes/csrf/")
+
+    assert not reponse.cookies["csrftoken"]["httponly"]
+
