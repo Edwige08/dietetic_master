@@ -15,8 +15,8 @@
   "devDependencies": {
     "@storybook/addon-docs": "^10.6.8",
     "@storybook/react-vite": "^10.6.3",
-    "@types/react": "^19.3.0",
-    "next": "16.4.6",
+    "@types/react": "^19.3.3",
+    "next": "16.5.0",
     "react": "*",
     "react-dom": "*",
     "storybook": "^10.6.7",
