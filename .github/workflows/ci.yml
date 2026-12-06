@@ -13,6 +13,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter ./packages/app lint
+      - run: pnpm --filter ./packages/app test
       - run: pnpm --filter ./packages/app build
 
   api:
