@@ -81,6 +81,15 @@ class Utilisateur(AbstractUser):
         ENSEIGNANT = "enseignant", "Enseignant"
         ADMIN = "admin", "Administrateur"
 
+    class Avatar(models.TextChoices):
+        DEFAUT = "defaut", "Défaut"
+        POMME = "pomme", "Pomme"
+        CAROTTE = "carotte", "Carotte"
+        AVOCAT = "avocat", "Avocat"
+        BROCOLI = "brocoli", "Brocoli"
+        CITRON = "citron", "Citron"
+        FRAISE = "fraise", "Fraise"
+
     username = None
     # email tjrs enregistré en minuscules (voir _preparer_profil)
     email = models.EmailField("adresse email", unique=True)
@@ -100,6 +109,10 @@ class Utilisateur(AbstractUser):
     experience_points = models.PositiveBigIntegerField(
         "points d'expérience", null=True, blank=True
     )
+    avatar = models.CharField(
+        "avatar", max_length=30, choices=Avatar.choices, default=Avatar.DEFAUT
+    )
+
     updated_at = models.DateTimeField("modifié le", auto_now=True)
 
     USERNAME_FIELD = "email"
