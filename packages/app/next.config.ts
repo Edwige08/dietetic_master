@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
-const API_URL = process.env.API_URL ?? 'http://localhost:8000';
+// Retire la ou les barres obliques finales : sinon le proxy fabrique
+// des adresses en « // » et l'hébergeur répond par une redirection en boucle.
+const API_URL = (process.env.API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
