@@ -28,7 +28,7 @@ class InscriptionSerializer(serializers.ModelSerializer):
     """Création d'un compte étudiant ou enseignant"""
 
     email = serializers.EmailField()
-    password = serializers.CharField(write_only=True)
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
     role = serializers.ChoiceField(choices=[Utilisateur.Role.ETUDIANT, Utilisateur.Role.ENSEIGNANT])
     training_type = serializers.SlugRelatedField(
         slug_field="code", 
@@ -78,3 +78,11 @@ class InscriptionSerializer(serializers.ModelSerializer):
         return Utilisateur.objects.create_user(**donnees)
 
 
+class ConnexionSerializer(serializers.Serializer):
+    """Identifiants saisis sur la page de connexion"""
+
+    email = serializers.CharField()
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate_email(self, valeur):
+        return UtilisateurManager.normalize_email(valeur)
