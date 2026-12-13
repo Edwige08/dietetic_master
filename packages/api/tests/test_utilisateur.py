@@ -70,9 +70,10 @@ def test_email_en_minuscules_a_la_sauvegarde():
     assert u.email == "nouveau@example.com"
 
 
-def test_connexion_quelle_que_soit_la_casse():
+def test_connexion_quelle_que_soit_la_casse(rf):
     creer_etudiant(email="connexion@example.com")
-    assert authenticate(username="Connexion@EXAMPLE.com", password="x") is not None
+    requete = rf.post("/")
+    assert authenticate(requete, username="Connexion@EXAMPLE.com", password="x") is not None
 
 
 # Rôles et profil
