@@ -86,3 +86,16 @@ class ConnexionSerializer(serializers.Serializer):
 
     def validate_email(self, valeur):
         return UtilisateurManager.normalize_email(valeur)
+
+
+class SuppressionCompteSerializer(serializers.Serializer):
+    """
+    Mot de passe requis pour supprimer le compte
+    """
+
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
+
+    def validate_password(self, valeur):
+        if not self.context["utilisateur"].check_password(valeur):
+            raise serializers.ValidationError("Mot de passe incorrect")
+        return valeur
