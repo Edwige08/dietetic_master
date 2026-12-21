@@ -10,9 +10,11 @@ from .models import TypeFormation
 from .serializers import (
     ConnexionSerializer,
     InscriptionSerializer,
+    SuppressionCompteSerializer,
     TypeFormationSerializer,
     UtilisateurSerializer,
 )
+from .services import supprimer_compte
 
 
 class MeView(APIView):
@@ -20,6 +22,18 @@ class MeView(APIView):
 
     def get(self, request):
         return Response(UtilisateurSerializer(request.user).data)
+
+    def delete(self, request):
+        """
+        Supprime le compte connecté, après confirmation du mot de passe
+        """
+        serializer = SuppressionCompteSerializer(
+            data=request.data, context={"utilisateur": request.user}
+        )
+        serializer.is_valid(raise_exception=True)
+        supprimer_compte(request.user)
+        logout(request)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 @method_decorator(ensure_csrf_cookie, name='dispatch')
@@ -101,3 +115,4 @@ class DeconnexionView(APIView):
     def post(self, request):
         logout(request)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
